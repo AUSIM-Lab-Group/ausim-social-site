@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ausim_Social Dataset</title>
+<meta name="description" content="First-person images, LiDAR and pedestrian tracks across ten campus, street and mall scenes.">
+<link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Ubuntu-B.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+<script defer src="app.js"></script>
+</head>
+<body data-page="index">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="alert" id="alert">
+    <div class="bar">
+      <span class="new">New</span><span>Two annotated samples are available in the <a href="viewer.html">frame viewer</a>.</span>
+      <button type="button" class="icon-btn" id="dismiss" aria-label="Dismiss announcement"><svg class="icon i-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mast">
+    <a href="index.html" class="brand" aria-label="Ausim Social home"><img src="mark.svg?v=2" width="39" height="39" alt="">Ausim_Social</a>
+    <div class="shortcuts"><a href="index.html#updates">Release notes</a><a href="data.html#downloads">Downloads</a></div>
+    <button type="button" class="icon-btn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="icon i-menu" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <nav aria-label="Main" id="nav">
+      <a aria-current="page" href="index.html">Home</a>
+      <a href="setup.html">Setup</a>
+      <a href="data.html">Data</a>
+      <div class="tasks">
+        <button type="button" id="task-menu" aria-controls="task-list" aria-expanded="false">Tasks <svg class="icon i-chevron" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div id="task-list" hidden>
+          <a href="tasks.html#detection">Pedestrian detection</a>
+          <a href="tasks.html#tracking">Multi-object tracking</a>
+          <a href="tasks.html#prediction">Trajectory prediction</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="viewer.html" class="narrow">Frame viewer</a>
+      <a href="data.html#downloads" class="narrow">Downloads</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="reel" aria-label="Front camera footage from three scenes">
+  <video muted playsinline loop preload="metadata" poster="media/street.jpg" aria-label="A walk through a shopping street, a mall and a covered campus walkway">
+    <source src="media/walk.webm" type="video/webm">
+    <source src="media/walk.mp4" type="video/mp4">
+  </video>
+  <div class="reel-ui">
+    <span class="place"><svg class="icon i-pin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><a id="scene-name" href="data.html#Street_2">Street_2</a></span>
+    <div class="chapters" aria-label="Choose a scene">
+      <button type="button" aria-label="Shopping street" aria-pressed="true"><span></span></button>
+      <button type="button" aria-label="Shopping mall" aria-pressed="false"><span></span></button>
+      <button type="button" aria-label="Campus walkway" aria-pressed="false"><span></span></button>
+    </div>
+    <button id="play" class="icon-btn" aria-label="Play footage"><svg class="icon i-play" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l12 8-12 8Z"/></svg><svg class="icon i-pause" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+</section>
+<div class="wrap home">
+  <section class="intro">
+    <h1>Ausim_Social Dataset</h1>
+    <div class="lead intro-copy">
+      <p><strong>Ausim_Social</strong> is a multimodal benchmark dataset collected with a chest-mounted GeoScan platform.</p>
+      <p>It spans campuses, streets, and shopping malls and supports research in social navigation,<br class="intro-break">
+        from pedestrian perception and cross-modal multi-object tracking to short‑term trajectory prediction.</p>
+    </div>
+    <div class="actions">
+      <a class="button" href="setup.html"><svg class="icon i-settings" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h4m4 0h10M11 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg> Sensor Setup</a>
+      <a class="button" href="data.html"><svg class="icon i-data" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 5a9 3 0 1 1-18 0 9 3 0 1 1 18 0ZM3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg> Data Overview</a>
+      <a class="button" href="viewer.html"><svg class="icon i-frame" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M8 8h8v8H8Z"/></svg> Frame Viewer</a>
+      <a class="button" href="tasks.html#prediction"><svg class="icon i-chart" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-5 3 2 6-8m-5 0h5v5"/></svg> Trajectory Benchmark</a>
+    </div>
+    <dl class="stats">
+      <div><dt>Scenes</dt><dd>10</dd></div>
+      <div><dt>Front camera images</dt><dd>39,662</dd></div>
+      <div><dt>3D pedestrian boxes</dt><dd>305,980</dd></div>
+      <div><dt>Body poses</dt><dd>224,655</dd></div>
+    </dl>
+    <img class="trail" src="trail.svg?v=3" alt="" width="1050" height="107">
+  </section>
+  <section class="block">
+    <h2>Key Features</h2>
+    <div class="features">
+      <article>
+        <h3>Chest-mounted walking perspective</h3>
+        <p>The wearer carries a forward-facing camera and LiDAR on the chest. The sensor viewpoint moves with the wearer’s gait and turns.</p>
+        <a href="setup.html">See sensor setup <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </article>
+      <article>
+        <h3>Real-world pedestrian environments</h3>
+        <p>Ten recordings cover four campus scenes, two shopping streets, and four indoor mall scenes. We plan to add more environments and broaden the range of pedestrian settings represented in the dataset.</p>
+        <a href="data.html#scenes">Explore the scenes <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </article>
+      <article>
+        <h3>Relative motion in 3D scene context</h3>
+        <p>Estimated sensor poses and 3D pedestrian tracks share a scene-local coordinate frame. Calibrated images and LiDAR scans provide context for studying how people approach and pass the wearer near walls, entrances, and passage boundaries.</p>
+        <a href="viewer.html?layer=cloud">Explore camera–LiDAR alignment <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </article>
+      <article>
+        <h3>Continuous walking sequences</h3>
+        <p>Scene-level timelines preserve the order and timestamps of observations along each route. The longest street recording spans about 15 minutes, so users can follow interactions as they develop.</p>
+        <a href="data.html#start">Read the scene timelines <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </article>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Environments</h2>
+    <div class="landscapes">
+      <a href="data.html?type=street#scenes"><img src="assets/scenes/Street_1.jpg" loading="lazy" alt="Pedestrians on a tree-lined shopping street"><strong>Shopping streets</strong><span>2 scenes <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
+      <a href="data.html?type=mall#scenes"><img src="assets/scenes/Mall_1.jpg" loading="lazy" alt="Shoppers in a brightly lit arcade"><strong>Shopping malls</strong><span>4 scenes <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
+      <a href="data.html?type=campus#scenes"><img src="assets/scenes/Campus_1.jpg" loading="lazy" alt="Pedestrians in a sunny campus plaza"><strong>Campus</strong><span>4 scenes <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
+    </div>
+  </section>
+  <section id="updates" class="block notes">
+    <h2>Release Notes</h2>
+    <dl class="lines">
+      <div><dt>Data</dt><dd>The annotation review removed display objects and disconnected implausible track jumps. The trajectory benchmark excludes windows that still need review. <a href="data.html#statistics">See the counts</a>.</dd></div>
+      <div><dt>Samples</dt><dd>Two single-frame packages include the front image, a point cloud, pose, calibration and annotations. <a href="data.html#downloads">Download the ZIP files</a>.</dd></div>
+      <div><dt>Public release</dt><dd>Download the available scene archives from Google Drive and access the project code on GitHub. <a href="data.html#downloads">View download instructions</a>.</dd></div>
+      <div id="contact">
+        <dt>Contact</dt>
+        <dd class="contact-links">
+          <a href="mailto:zhangbo@szu.edu.cn">zhangbo@szu.edu.cn</a>
+          <a href="https://space.bilibili.com/509380729">Bilibili (UID 509380729)</a>
+        </dd>
+      </div>
+    </dl>
+    <div class="access"><a href="https://drive.google.com/drive/folders/1SQYYPSUnTBL4uIZF-xMmkx7x1cf2vxeG">Google Drive <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/AUSIM-Lab-Group/Ausim_Social">GitHub <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg?v=2" width="32" height="32" alt="">Ausim_Social</a>
+  <div><a href="data.html#downloads">Downloads</a><a href="viewer.html">Frame viewer</a><a href="about.html#privacy">Privacy</a><a href="about.html#citation">Citation</a></div>
+</div></footer>
+</body>
+</html>

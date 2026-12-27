@@ -1,0 +1,56 @@
+{
+  "core": {
+    "frames": 28360,
+    "observations": 143751,
+    "scene_track_ids": 3547,
+    "pairs_xy_below_35cm": 2680,
+    "pairs_front_iou_at_least_045": 112,
+    "lengths_equal_045m": 143751,
+    "widths_equal_035m": 132739,
+    "box_height_px": {
+      "minimum": 27.9172,
+      "median": 104.7732,
+      "p95": 324.6092,
+      "maximum": 796.7092
+    },
+    "front_score": {
+      "minimum": 0.5,
+      "median": 0.7793,
+      "p95": 0.89746,
+      "maximum": 0.95752
+    },
+    "in_box_support": {
+      "minimum": 3,
+      "median": 26,
+      "p95": 232,
+      "maximum": 958
+    },
+    "mask_fraction": {
+      "minimum": 0.0,
+      "median": 0.003062,
+      "p95": 0.019389,
+      "maximum": 0.118914
+    }
+  },
+  "trajectory": {
+    "windows": 4962,
+    "horizon_s": {
+      "minimum": 0.9923627,
+      "median": 0.99985,
+      "p95": 1.000406,
+      "maximum": 1.0049958
+    },
+    "speed_xy_m_s": {
+      "minimum": 0.000652,
+      "median": 0.9526845,
+      "p95": 1.525433,
+      "maximum": 3.778646
+    },
+    "step_z_m": {
+      "minimum": 2e-07,
+      "median": 0.0074196,
+      "p95": 0.0601469,
+      "maximum": 0.3503025
+    }
+  }
+}

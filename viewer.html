@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame Viewer | Ausim_Social</title>
+<meta name="description" content="Explore pedestrian annotations and LiDAR returns on two front camera images.">
+<link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Ubuntu-B.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/samples.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-page="viewer">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="alert" id="alert">
+    <div class="bar">
+      <span class="new">New</span><span>Two annotated samples are available in the <a aria-current="page" href="viewer.html">frame viewer</a>.</span>
+      <button type="button" class="icon-btn" id="dismiss" aria-label="Dismiss announcement"><svg class="icon i-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mast">
+    <a href="index.html" class="brand" aria-label="Ausim Social home"><img src="mark.svg?v=2" width="39" height="39" alt="">Ausim_Social</a>
+    <div class="shortcuts"><a href="index.html#updates">Release notes</a><a href="data.html#downloads">Downloads</a></div>
+    <button type="button" class="icon-btn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="icon i-menu" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <nav aria-label="Main" id="nav">
+      <a href="index.html">Home</a>
+      <a href="setup.html">Setup</a>
+      <a href="data.html">Data</a>
+      <div class="tasks">
+        <button type="button" id="task-menu" aria-controls="task-list" aria-expanded="false">Tasks <svg class="icon i-chevron" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div id="task-list" hidden>
+          <a href="tasks.html#detection">Pedestrian detection</a>
+          <a href="tasks.html#tracking">Multi-object tracking</a>
+          <a href="tasks.html#prediction">Trajectory prediction</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="viewer.html" class="narrow">Frame viewer</a>
+      <a href="data.html#downloads" class="narrow">Downloads</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap inner viewer">
+  <h1>Frame Viewer</h1>
+  <p class="lead">Overlay boxes, body poses and LiDAR points on a front camera image.</p>
+  <div class="filters" role="group" aria-label="Sample frame">
+    <button data-frame="Mall_1" aria-pressed="true">Mall_1 · 2223</button>
+    <button data-frame="Campus_3" aria-pressed="false">Campus_3 · 245</button>
+  </div>
+  <div class="viewer-grid">
+    <figure id="view">
+      <div class="photo"><img src="assets/Mall_1.png" id="sample-img" alt="Mall_1 front image" width="1280" height="1024"><canvas width="1280" height="1024" aria-label="Selected annotation layers"></canvas></div>
+      <figcaption><span id="sample-caption" role="status"></span><button class="icon-btn" id="expand" aria-label="Expand frame"><svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button></figcaption>
+    </figure>
+    <aside>
+      <h3>Layers</h3>
+      <fieldset>
+        <legend class="sr">Choose annotation layers</legend>
+        <label><input type="checkbox" checked value="boxes">2D boxes <span id="box-total"></span></label>
+        <label><input type="checkbox" checked value="poses">Body poses <span id="pose-total"></span></label>
+        <label><input type="checkbox" value="cuboids">3D boxes <span id="cube-total"></span></label>
+        <label><input type="checkbox" value="cloud">LiDAR points <span id="cloud-total"></span></label>
+        <label><input type="checkbox" value="ids">Track IDs</label>
+      </fieldset>
+      <p class="small" id="layer-note"></p>
+      <div id="depth-key" hidden><div class="spectrum"></div><span>1 m</span><span>16+ m</span></div>
+      <button id="clear" class="text-action" type="button">Hide overlays</button>
+      <a class="button" id="sample-link" download href="assets/release/samples/mall-front-lidar.zip"><svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Download sample</a>
+    </aside>
+  </div>
+  <p class="small">Boxes include all labeled categories. The point count covers positive-depth returns that project inside the image. Occluded surfaces can still contribute points. <a href="setup.html#projection">How projection works</a></p>
+</div>
+
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg?v=2" width="32" height="32" alt="">Ausim_Social</a>
+  <div><a href="data.html#downloads">Downloads</a><a href="viewer.html">Frame viewer</a><a href="about.html#privacy">Privacy</a><a href="about.html#citation">Citation</a></div>
+</div></footer>
+</body>
+</html>

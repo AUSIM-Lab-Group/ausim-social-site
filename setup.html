@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sensor Setup | Ausim_Social</title>
+<meta name="description" content="Front camera calibration, LiDAR projection and sensor time alignment.">
+<link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Ubuntu-B.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+<script defer src="app.js"></script>
+</head>
+<body data-page="setup">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="alert" id="alert">
+    <div class="bar">
+      <span class="new">New</span><span>Two annotated samples are available in the <a href="viewer.html">frame viewer</a>.</span>
+      <button type="button" class="icon-btn" id="dismiss" aria-label="Dismiss announcement"><svg class="icon i-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mast">
+    <a href="index.html" class="brand" aria-label="Ausim Social home"><img src="mark.svg?v=2" width="39" height="39" alt="">Ausim_Social</a>
+    <div class="shortcuts"><a href="index.html#updates">Release notes</a><a href="data.html#downloads">Downloads</a></div>
+    <button type="button" class="icon-btn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="icon i-menu" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <nav aria-label="Main" id="nav">
+      <a href="index.html">Home</a>
+      <a aria-current="page" href="setup.html">Setup</a>
+      <a href="data.html">Data</a>
+      <div class="tasks">
+        <button type="button" id="task-menu" aria-controls="task-list" aria-expanded="false">Tasks <svg class="icon i-chevron" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div id="task-list" hidden>
+          <a href="tasks.html#detection">Pedestrian detection</a>
+          <a href="tasks.html#tracking">Multi-object tracking</a>
+          <a href="tasks.html#prediction">Trajectory prediction</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="viewer.html" class="narrow">Frame viewer</a>
+      <a href="data.html#downloads" class="narrow">Downloads</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap inner article">
+  <h1>Sensor Setup</h1>
+  <p class="lead">The wearer walks with a forward-facing camera and a LiDAR scanner mounted on the chest. Each scene has its own coordinate frame and clock.</p>
+  <div class="actions"><a class="button" href="#calibration">Calibration</a><a class="button" href="#projection">Projection</a><a class="button" href="#timing">Timing</a></div>
+  <section class="block" id="calibration">
+    <h2>Camera Calibration</h2>
+    <p>Front camera 1 produces 1280 × 1024 rectified images. The focal lengths and principal point vary between recordings. Read the matching frame file from <code>calib/</code>.</p>
+    <div class="table-wrap" role="region" aria-label="Sample camera intrinsics in pixels" tabindex="0">
+      <table><thead><tr><th>Sample frame</th><th>fx (px)</th><th>fy (px)</th><th>cx (px)</th><th>cy (px)</th><th>Calibration</th></tr></thead>
+      <tbody>
+      <tr><th>Campus_3 · 245</th><td>273.956</td><td>273.996</td><td>648.480</td><td>497.025</td><td><a href="assets/release/calibration/Campus_3-245.txt" download>TXT <svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></td></tr>
+      <tr><th>Mall_1 · 2223</th><td>448.133</td><td>448.133</td><td>640.000</td><td>512.000</td><td><a href="assets/release/calibration/Mall_1-2223.txt" download>TXT <svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a> · <a href="assets/release/calibration/Mall_1-cameras.json" download>JSON <svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></td></tr>
+      </tbody></table>
+    </div>
+    <p>In each TXT file, <code>P0_intrinsic</code> stores the 3 × 3 camera matrix K. <code>P0_extrinsic</code> stores the 3 × 4 transform from LiDAR to camera coordinates. Both use row-major order.</p>
+  </section>
+  <section class="block" id="projection">
+    <h2>Projecting LiDAR into the Image</h2>
+    <div class="geometry">
+      <div><svg class="icon i-cloud" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M8 5l9 5m-1-5-9 5m5 7 9-5M3 12l9 5"/></svg><strong>LiDAR</strong><span>XYZ in meters</span></div><svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      <div><svg class="icon i-camera" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg><strong>Camera</strong><span>Positive depth</span></div><svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      <div><svg class="icon i-frame" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M8 8h8v8H8Z"/></svg><strong>Image</strong><span>Rectified pixels</span></div>
+    </div>
+    <p>For a matched scan, apply the extrinsic transform and keep points in front of the camera. Pixel coordinates start at the upper left. Horizontal coordinates increase to the right and vertical coordinates increase downwards.</p>
+    <pre><code>import numpy as np
+
+def project(xyz, K, T_camera_lidar):
+    xyz_h = np.column_stack([xyz, np.ones(len(xyz))])
+    cam = xyz_h @ T_camera_lidar[:3, :].T
+    cam = cam[cam[:, 2] &gt; 0]
+    uvw = cam @ K.T
+    uv = uvw[:, :2] / uvw[:, 2:3]
+    inside = ((uv &gt;= 0) &amp; (uv &lt; [1280, 1024])).all(axis=1)
+    return uv[inside]</code></pre>
+    <p>3D boxes use a local world frame with Z pointing up. To project their corners, first invert the 4 × 4 <code>T_world_lidar</code> from <code>ego_trajectory/{id}.txt</code> and transform them to scanner coordinates.</p>
+    <a href="viewer.html?layer=cloud" class="button"><svg class="icon i-cloud" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M8 5l9 5m-1-5-9 5m5 7 9-5M3 12l9 5"/></svg> Inspect point alignment</a>
+  </section>
+  <section class="block" id="timing">
+    <h2>Time Alignment</h2>
+    <p>Use the integer nanoseconds in <code>metadata/frame_timestamps.csv</code>. Keep the actual camera timestamp for moving pedestrians. Compensate for the backpack’s motion when projecting across frames.</p>
+    <dl class="lines">
+      <div><dt>Street and mall</dt><dd><code>camera_minus_lidar_ns</code> measures camera time minus scan time. The aligned IMU offset uses IMU time minus camera time. The camera runs at approximately 10 Hz.</dd></div>
+      <div><dt>Campus</dt><dd><code>camera_minus_lidar_reference_ns</code> measures camera time minus the reference instant of the scan. This archive omits aligned IMU and RTK data.</dd></div>
+    </dl>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg?v=2" width="32" height="32" alt="">Ausim_Social</a>
+  <div><a href="data.html#downloads">Downloads</a><a href="viewer.html">Frame viewer</a><a href="about.html#privacy">Privacy</a><a href="about.html#citation">Citation</a></div>
+</div></footer>
+</body>
+</html>

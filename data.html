@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Overview | Ausim_Social</title>
+<meta name="description" content="Explore ten scenes, download two sample frames and learn how to read the dataset.">
+<link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Ubuntu-B.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+<script defer src="app.js"></script>
+</head>
+<body data-page="data">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="alert" id="alert">
+    <div class="bar">
+      <span class="new">New</span><span>Two annotated samples are available in the <a href="viewer.html">frame viewer</a>.</span>
+      <button type="button" class="icon-btn" id="dismiss" aria-label="Dismiss announcement"><svg class="icon i-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mast">
+    <a href="index.html" class="brand" aria-label="Ausim Social home"><img src="mark.svg?v=2" width="39" height="39" alt="">Ausim_Social</a>
+    <div class="shortcuts"><a href="index.html#updates">Release notes</a><a href="data.html#downloads">Downloads</a></div>
+    <button type="button" class="icon-btn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="icon i-menu" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <nav aria-label="Main" id="nav">
+      <a href="index.html">Home</a>
+      <a href="setup.html">Setup</a>
+      <a aria-current="page" href="data.html">Data</a>
+      <div class="tasks">
+        <button type="button" id="task-menu" aria-controls="task-list" aria-expanded="false">Tasks <svg class="icon i-chevron" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div id="task-list" hidden>
+          <a href="tasks.html#detection">Pedestrian detection</a>
+          <a href="tasks.html#tracking">Multi-object tracking</a>
+          <a href="tasks.html#prediction">Trajectory prediction</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="viewer.html" class="narrow">Frame viewer</a>
+      <a href="data.html#downloads" class="narrow">Downloads</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap inner">
+  <h1>Data Overview</h1>
+  <p class="lead">Browse the ten scenes by environment. Each preview shows one face-masked front camera frame from the corresponding recording.</p>
+  <div class="actions"><a class="button" href="#scenes">Scenes</a><a class="button" href="#statistics">Statistics</a><a class="button" href="#downloads">Downloads</a><a class="button" href="#start">Getting Started</a></div>
+  <section class="block" id="scenes">
+    <h2>Scene Explorer</h2>
+    <div class="filters" role="group" aria-label="Filter scenes">
+      <button data-filter="all" aria-pressed="true">All scenes</button>
+      <button data-filter="street" aria-pressed="false">Street</button>
+      <button data-filter="mall" aria-pressed="false">Mall</button>
+      <button data-filter="campus" aria-pressed="false">Campus</button>
+    </div>
+    <p class="center small" role="status" id="scene-summary">10 scenes · 39,662 images · 60.40 GB</p>
+    <div class="scene-list"><button type="button" class="scene" id="Street_1" data-split="train" data-type="street" data-frame="1193" data-bytes="8860603274" data-frames="5625" data-images="5625" data-labeled="5625" data-flat="73303" data-spatial="55774" data-poses="46040">
+          <img src="assets/scenes/Street_1.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Street_1</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Train · 5,625 images</small></button><button type="button" class="scene" id="Street_2" data-split="train" data-type="street" data-frame="8703" data-bytes="13908191549" data-frames="9255" data-images="9255" data-labeled="9252" data-flat="110127" data-spatial="75982" data-poses="56704">
+          <img src="assets/scenes/Street_2.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Street_2</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Train · 9,255 images</small></button><button type="button" class="scene" id="Mall_1" data-split="test" data-type="mall" data-frame="2223" data-bytes="4180903192" data-frames="2877" data-images="2877" data-labeled="2871" data-flat="25920" data-spatial="19488" data-poses="19061">
+          <img src="assets/scenes/Mall_1.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Mall_1</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Test · 2,877 images</small></button><button type="button" class="scene" id="Mall_2" data-split="test" data-type="mall" data-frame="1075" data-bytes="9304784300" data-frames="6400" data-images="6400" data-labeled="6234" data-flat="43654" data-spatial="30682" data-poses="26694">
+          <img src="assets/scenes/Mall_2.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Mall_2</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Test · 6,400 images</small></button><button type="button" class="scene" id="Mall_3" data-split="validation" data-type="mall" data-frame="1520" data-bytes="2911849582" data-frames="1975" data-images="1973" data-labeled="1975" data-flat="20505" data-spatial="15984" data-poses="13926">
+          <img src="assets/scenes/Mall_3.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Mall_3</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Validation · 1,973 images</small></button><button type="button" class="scene" id="Mall_4" data-split="validation" data-type="mall" data-frame="4417" data-bytes="8485805264" data-frames="5926" data-images="5926" data-labeled="5921" data-flat="45011" data-spatial="32302" data-poses="28165">
+          <img src="assets/scenes/Mall_4.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Mall_4</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Validation · 5,926 images</small></button><button type="button" class="scene" id="Campus_1" data-split="archive" data-type="campus" data-frame="1113" data-bytes="4541252671" data-frames="2552" data-images="2552" data-labeled="2552" data-flat="34770" data-spatial="38729" data-poses="14111">
+          <img src="assets/scenes/Campus_1.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Campus_1</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Archive · 2,552 images</small></button><button type="button" class="scene" id="Campus_2" data-split="archive" data-type="campus" data-frame="3236" data-bytes="6508354223" data-frames="4041" data-images="4039" data-labeled="4041" data-flat="29699" data-spatial="32165" data-poses="17037">
+          <img src="assets/scenes/Campus_2.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Campus_2</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Archive · 4,039 images</small></button><button type="button" class="scene" id="Campus_3" data-split="archive" data-type="campus" data-frame="245" data-bytes="980222264" data-frames="597" data-images="597" data-labeled="597" data-flat="1961" data-spatial="2163" data-poses="1115">
+          <img src="assets/scenes/Campus_3.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Campus_3</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Archive · 597 images</small></button><button type="button" class="scene" id="Campus_4" data-split="archive" data-type="campus" data-frame="267" data-bytes="715159479" data-frames="418" data-images="418" data-labeled="418" data-flat="2325" data-spatial="2711" data-poses="1802">
+          <img src="assets/scenes/Campus_4.jpg" width="640" height="512" alt="" loading="lazy">
+          <span><strong>Campus_4</strong> <svg class="icon i-expand" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></span>
+          <small>Archive · 418 images</small></button></div>
+    <dialog id="details" aria-labelledby="modal-name">
+      <form method="dialog"><button class="icon-btn" aria-label="Close scene details"><svg class="icon i-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+      <img id="modal-image" alt="">
+      <div class="modal-body"><h3 id="modal-name"></h3><p id="modal-sub"></p><dl id="modal-stats"></dl><a class="button" id="modal-sample" href="viewer.html">Inspect this frame <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    </dialog>
+  </section>
+  <section class="block" id="statistics">
+    <h2>Annotation Statistics</h2>
+    <div class="table-wrap" role="region" aria-label="Annotation statistics by environment" tabindex="0">
+      <table><thead><tr><th>Environment</th><th>Scenes</th><th>Labeled frames</th><th>2D person boxes</th><th>3D person boxes</th><th>Body poses</th></tr></thead><tbody><tr><th scope="row">Street</th><td>2</td><td>14,877</td><td>183,430</td><td>131,756</td><td>102,744</td></tr><tr><th scope="row">Mall</th><td>4</td><td>17,001</td><td>135,090</td><td>98,456</td><td>87,846</td></tr><tr><th scope="row">Campus</th><td>4</td><td>7,608</td><td>68,755</td><td>75,768</td><td>34,065</td></tr><tr><th scope="row">Total</th><td>10</td><td>39,486</td><td>387,275</td><td>305,980</td><td>224,655</td></tr></tbody></table>
+    </div>
+    <p>A labeled frame is a reference timestamp with at least one 2D person box, 3D person box or body pose. Counts include repeated observations of the same person. Campus 3D totals include predicted states.</p>
+    <p>Four of the 39,666 timestamps have no front image. Use the timestamps and available paths in <code>metadata/frame_timestamps.csv</code> to match sensors.</p>
+    <details><summary>Per-scene counts and splits</summary><div class="table-wrap" role="region" aria-label="Statistics for all ten scenes" tabindex="0"><table><thead><tr><th>Scene</th><th>Split</th><th>Frames</th><th>Images</th><th>Labeled</th><th>2D</th><th>3D</th><th>Poses</th></tr></thead><tbody><tr><th scope="row">Street_1</th><td>train</td><td>5,625</td><td>5,625</td><td>5,625</td><td>73,303</td><td>55,774</td><td>46,040</td></tr><tr><th scope="row">Street_2</th><td>train</td><td>9,255</td><td>9,255</td><td>9,252</td><td>110,127</td><td>75,982</td><td>56,704</td></tr><tr><th scope="row">Mall_1</th><td>test</td><td>2,877</td><td>2,877</td><td>2,871</td><td>25,920</td><td>19,488</td><td>19,061</td></tr><tr><th scope="row">Mall_2</th><td>test</td><td>6,400</td><td>6,400</td><td>6,234</td><td>43,654</td><td>30,682</td><td>26,694</td></tr><tr><th scope="row">Mall_3</th><td>validation</td><td>1,975</td><td>1,973</td><td>1,975</td><td>20,505</td><td>15,984</td><td>13,926</td></tr><tr><th scope="row">Mall_4</th><td>validation</td><td>5,926</td><td>5,926</td><td>5,921</td><td>45,011</td><td>32,302</td><td>28,165</td></tr><tr><th scope="row">Campus_1</th><td>archive</td><td>2,552</td><td>2,552</td><td>2,552</td><td>34,770</td><td>38,729</td><td>14,111</td></tr><tr><th scope="row">Campus_2</th><td>archive</td><td>4,041</td><td>4,039</td><td>4,041</td><td>29,699</td><td>32,165</td><td>17,037</td></tr><tr><th scope="row">Campus_3</th><td>archive</td><td>597</td><td>597</td><td>597</td><td>1,961</td><td>2,163</td><td>1,115</td></tr><tr><th scope="row">Campus_4</th><td>archive</td><td>418</td><td>418</td><td>418</td><td>2,325</td><td>2,711</td><td>1,802</td></tr></tbody></table></div></details>
+    <p><a href="assets/release/scene-index.json" download>Download scene index (JSON) <svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a> &nbsp; <a href="assets/counts.csv" download>Download counts (CSV) <svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></p>
+  </section>
+  <section class="block" id="downloads">
+    <h2>Downloads</h2>
+    <p>Each ZIP contains a rectified image, an XYZI point cloud, calibration, backpack pose, annotations and checksums. Open the same frame in the viewer to inspect the projections before downloading.</p>
+    <div class="download-row"><img loading="lazy" alt="" src="assets/scenes/Campus_3.jpg"><div><h3>Campus_3</h3><span>Frame 245 · 16,487 points</span></div><a href="viewer.html?scene=Campus_3">View frame <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="button" href="assets/release/samples/front-lidar.zip" download><svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> ZIP · 1.73 MB</a></div>
+    <div class="download-row"><img loading="lazy" alt="" src="assets/scenes/Mall_1.jpg"><div><h3>Mall_1</h3><span>Frame 2223 · 16,788 points</span></div><a href="viewer.html?scene=Mall_1">View frame <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="button" href="assets/release/samples/mall-front-lidar.zip" download><svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> ZIP · 1.40 MB</a></div>
+    <h3 class="subhead">Full dataset and code</h3>
+    <p>The public Google Drive folder contains scene ZIPs and a separate archive for metadata, indexes, and examples. Verify the ZIPs with <code>ARCHIVES.sha256</code> and extract them into the same directory to restore <code>scenes/</code> and its per-scene manifests. The public GitHub repository provides the project code and tools.</p>
+    <div class="access"><a href="https://drive.google.com/drive/folders/1SQYYPSUnTBL4uIZF-xMmkx7x1cf2vxeG">Google Drive <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/AUSIM-Lab-Group/Ausim_Social">GitHub <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  </section>
+  <section class="block" id="start">
+    <h2>Getting Started</h2>
+    <h3>Read a sample with Python</h3>
+    <p>Save the mall sample in your working directory. This Python 3 example checks each entry listed in the manifest and prints the scene, frame number and paths to the sensor files.</p>
+    <pre><code>import hashlib, json, zipfile
+
+with zipfile.ZipFile("mall-front-lidar.zip") as sample:
+    for line in sample.read("SHA256SUMS").decode().splitlines():
+        digest, name = line.split(maxsplit=1)
+        if hashlib.sha256(sample.read(name)).hexdigest() != digest:
+            raise ValueError(name)
+
+    info = json.loads(sample.read("sample.json"))
+    print(info["scene"], info.get("frame_id", info.get("frame")))
+    for name in sample.namelist():
+        if name.endswith((".png", ".pcd")):
+            print(name)</code></pre>
+    <h3 class="subhead">Read a full scene</h3>
+    <p>Start from <code>infos.json</code> and the timestamp table. The key for a record is <code>(scene, frame_id)</code>. Track IDs are local to each scene.</p>
+    <dl class="lines">
+      <div><dt>Front image</dt><dd><code>cam_img/1/data_rgb/{id}.png</code> uses rectified pixels at 1280 × 1024.</dd></div>
+      <div><dt>Point cloud</dt><dd><code>velo/concat/data/</code> for street and mall scenes, <code>lidar/</code> for campus. Read XYZ and intensity as little-endian float32 values.</dd></div>
+      <div><dt>Geometry</dt><dd><code>calib/</code> and <code>ego_trajectory/</code> contain camera calibration and estimated backpack poses. <a href="setup.html">Projection guide</a></dd></div>
+      <div><dt>Annotations</dt><dd><code>label_2d/</code>, <code>label_2d/pose/frames/</code> and <code>label_3d/</code> contain boxes and poses. <code>attributes/</code> holds observation flags.</dd></div>
+      <div><dt>Tracks</dt><dd><code>metadata/trajectories.csv</code> contains positions. Street and mall scenes also provide <code>metadata/prediction_windows.csv</code>.</dd></div>
+    </dl>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg?v=2" width="32" height="32" alt="">Ausim_Social</a>
+  <div><a href="data.html#downloads">Downloads</a><a href="viewer.html">Frame viewer</a><a href="about.html#privacy">Privacy</a><a href="about.html#citation">Citation</a></div>
+</div></footer>
+</body>
+</html>

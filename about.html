@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | Ausim_Social</title>
+<meta name="description" content="Collection details, privacy, limitations and release status.">
+<link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Ubuntu-B.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+<script defer src="app.js"></script>
+</head>
+<body data-page="about">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="alert" id="alert">
+    <div class="bar">
+      <span class="new">New</span><span>Two annotated samples are available in the <a href="viewer.html">frame viewer</a>.</span>
+      <button type="button" class="icon-btn" id="dismiss" aria-label="Dismiss announcement"><svg class="icon i-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mast">
+    <a href="index.html" class="brand" aria-label="Ausim Social home"><img src="mark.svg?v=2" width="39" height="39" alt="">Ausim_Social</a>
+    <div class="shortcuts"><a href="index.html#updates">Release notes</a><a href="data.html#downloads">Downloads</a></div>
+    <button type="button" class="icon-btn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="icon i-menu" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <nav aria-label="Main" id="nav">
+      <a href="index.html">Home</a>
+      <a href="setup.html">Setup</a>
+      <a href="data.html">Data</a>
+      <div class="tasks">
+        <button type="button" id="task-menu" aria-controls="task-list" aria-expanded="false">Tasks <svg class="icon i-chevron" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div id="task-list" hidden>
+          <a href="tasks.html#detection">Pedestrian detection</a>
+          <a href="tasks.html#tracking">Multi-object tracking</a>
+          <a href="tasks.html#prediction">Trajectory prediction</a>
+        </div>
+      </div>
+      <a aria-current="page" href="about.html">About</a>
+      <a href="viewer.html" class="narrow">Frame viewer</a>
+      <a href="data.html#downloads" class="narrow">Downloads</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap inner article">
+  <h1>About Ausim_Social</h1>
+  <p class="lead">What does a pedestrian encounter as they walk through a crowd? Ausim_Social records these encounters from the height of a person carrying a sensor backpack.</p>
+  <div class="landscapes strip">
+    <img src="assets/scenes/Street_1.jpg" alt="A busy shopping street">
+    <img src="assets/scenes/Mall_3.jpg" alt="People in a shopping mall">
+    <img src="assets/scenes/Campus_3.jpg" alt="A covered path on campus">
+  </div>
+  <section class="block">
+    <h2>Two Collections</h2>
+    <p>Four campus recordings form an archive for studying pedestrian and cyclist tracks. The second collection follows two shopping streets and four mall routes. These six scenes supply the detection, tracking and forecasting subsets.</p>
+    <p>Both collections pair a front camera with LiDAR and an estimated backpack pose. Comparing coordinates across frames requires the matching calibration and pose. Each recording has its own local world frame.</p>
+    <a href="data.html#scenes">Explore all ten scenes <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </section>
+  <section class="block" id="privacy">
+    <h2>Privacy and Limitations</h2>
+    <p>The image pipeline pixelates detected faces and removes three facial landmarks from the pose labels. Small faces, reflections, screens and partial occlusions can escape detection. Clothing and surroundings may still identify a person.</p>
+    <p>Please do not identify individuals or link identities across scenes. Report possible exposure privately to the dataset team with the scene name and frame number.</p>
+    <p>AI systems generated and reviewed the annotations and checked face masking. No frames have received human sign-off. Box dimensions, trajectories and sensor poses include estimates. Test for false positives, gaps and ID changes before using these labels for evaluation.</p>
+  </section>
+  <section class="block" id="citation">
+    <h2>Release and Citation</h2>
+    <p>For reproducibility, record the dataset name <strong>Ausim_Social</strong>, revision <code>1.0-rc1+review.2</code>, scene names, split and index used. The distribution license and formal citation are pending.</p>
+    <div class="access"><a href="https://drive.google.com/drive/folders/1SQYYPSUnTBL4uIZF-xMmkx7x1cf2vxeG">Google Drive <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a href="https://github.com/AUSIM-Lab-Group/Ausim_Social">GitHub <svg class="icon i-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+    <a href="data.html#downloads" class="button"><svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg> Sample downloads</a>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg?v=2" width="32" height="32" alt="">Ausim_Social</a>
+  <div><a href="data.html#downloads">Downloads</a><a href="viewer.html">Frame viewer</a><a href="about.html#privacy">Privacy</a><a href="about.html#citation">Citation</a></div>
+</div></footer>
+</body>
+</html>

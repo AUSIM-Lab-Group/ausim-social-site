@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Tasks | Ausim_Social</title>
+<meta name="description" content="Detection, tracking and pedestrian trajectory prediction baselines.">
+<link rel="icon" type="image/svg+xml" href="mark.svg?v=2">
+<link rel="preload" as="font" type="font/ttf" href="fonts/Ubuntu-B.ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+
+<script defer src="app.js"></script>
+</head>
+<body data-page="tasks">
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="alert" id="alert">
+    <div class="bar">
+      <span class="new">New</span><span>Two annotated samples are available in the <a href="viewer.html">frame viewer</a>.</span>
+      <button type="button" class="icon-btn" id="dismiss" aria-label="Dismiss announcement"><svg class="icon i-close" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="mast">
+    <a href="index.html" class="brand" aria-label="Ausim Social home"><img src="mark.svg?v=2" width="39" height="39" alt="">Ausim_Social</a>
+    <div class="shortcuts"><a href="index.html#updates">Release notes</a><a href="data.html#downloads">Downloads</a></div>
+    <button type="button" class="icon-btn menu" id="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><svg class="icon i-menu" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <nav aria-label="Main" id="nav">
+      <a href="index.html">Home</a>
+      <a href="setup.html">Setup</a>
+      <a href="data.html">Data</a>
+      <div class="tasks">
+        <button type="button" id="task-menu" class="active" aria-controls="task-list" aria-expanded="false">Tasks <svg class="icon i-chevron" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div id="task-list" hidden>
+          <a href="tasks.html#detection">Pedestrian detection</a>
+          <a href="tasks.html#tracking">Multi-object tracking</a>
+          <a href="tasks.html#prediction">Trajectory prediction</a>
+        </div>
+      </div>
+      <a href="about.html">About</a>
+      <a href="viewer.html" class="narrow">Frame viewer</a>
+      <a href="data.html#downloads" class="narrow">Downloads</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap inner article">
+  <h1>Research Tasks</h1>
+  <p class="lead">Study pedestrian motion from a moving observer. Street and mall scenes supply the training, validation and test splits. The campus archive is separate.</p>
+  <div class="actions"><a class="button" href="#detection">Detection</a><a class="button" href="#tracking">Tracking</a><a class="button" href="#prediction">Prediction</a></div>
+  <section class="block" id="detection">
+    <h2>Pedestrian Detection</h2>
+    <p>The street and mall <code>timeline</code> index contains 32,058 reference timestamps. The <code>core</code> subset pairs a front image with LiDAR support at 28,360 timestamps, with 143,751 object observations.</p>
+    <p>Read 2D boxes as a top-left pixel coordinate, width and height. Body poses include a visibility value for each keypoint. A value of zero marks a missing keypoint. The released schema withholds three facial landmarks.</p>
+    <p>3D boxes store height, length, width, world-space center and yaw in radians. Some dimensions use priors. The median core box contains 26 points with a 0.10 m tolerance.</p>
+    <a href="viewer.html" class="button"><svg class="icon i-frame" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6M8 8h8v8H8Z"/></svg> Inspect annotations</a>
+  </section>
+  <section class="block" id="tracking">
+    <h2>Multi-Object Tracking</h2>
+    <p>Group observations by scene and track ID, order them by timestamp and use the local world positions in <code>metadata/trajectories.csv</code>. The same identifier may refer to different people in different scenes.</p>
+    <p>The four campus scenes contain 7,608 reference timestamps. Their 3D labels include predictions across observation gaps. Use <code>is_predicted</code> and <code>observation_kind</code> to separate estimated positions from LiDAR-supported observations. The release separates tracks at audited spatial jumps and records the new IDs in <code>metadata/annotation_review.json</code>.</p>
+    <p>Crossings, reflections and occlusions can cause missed detections and identity switches. Independent human-verified tracking scores are unavailable.</p>
+  </section>
+  <section class="block" id="prediction">
+    <h2>Trajectory Prediction</h2>
+    <p>Predict ten future positions from ten observations of one track. The median forecast horizon is one second. All 4,962 windows use actual timestamps, with each scene assigned to one split.</p>
+    <div class="windows" aria-label="10 observed steps, then 10 predicted steps"><span>10 observed positions</span><span>10 forecast positions</span></div>
+    <p>The stationary baseline holds the last observed position. The constant-velocity baseline fits velocity to the observed XY coordinates and timestamps, then extrapolates from the last observation.</p>
+    <h3 class="subhead">Displacement error in meters</h3>
+    <p>ADE averages planar distance over the ten future positions. FDE measures the error at the last position. Lower values indicate closer agreement with subsequent AI observations.</p>
+    <div class="filters" role="group" aria-label="Group baseline results">
+      <button data-group="splits" aria-pressed="true">By split</button>
+      <button data-group="scenes" aria-pressed="false">By scene</button>
+    </div>
+    <div id="splits" class="table-wrap" role="region" aria-label="Baseline by split" tabindex="0"><table><thead><tr><th>Split</th><th>Windows</th><th>Stationary ADE</th><th>Stationary FDE</th><th>Velocity ADE</th><th>Velocity FDE</th></tr></thead><tbody><tr><th scope="row">Train</th><td>2,823</td><td>0.465</td><td>0.840</td><td>0.078</td><td>0.126</td></tr><tr><th scope="row">Validation</th><td>1,019</td><td>0.454</td><td>0.818</td><td>0.084</td><td>0.143</td></tr><tr><th scope="row">Test</th><td>1,120</td><td>0.463</td><td>0.835</td><td>0.080</td><td>0.130</td></tr></tbody></table></div><div id="scenes" class="table-wrap" role="region" aria-label="Baseline by scene" tabindex="0" hidden><table><thead><tr><th>Scene</th><th>Windows</th><th>Stationary ADE</th><th>Stationary FDE</th><th>Velocity ADE</th><th>Velocity FDE</th></tr></thead><tbody><tr><th scope="row">Mall_1</th><td>453</td><td>0.505</td><td>0.913</td><td>0.084</td><td>0.139</td></tr><tr><th scope="row">Mall_2</th><td>667</td><td>0.435</td><td>0.783</td><td>0.077</td><td>0.124</td></tr><tr><th scope="row">Mall_3</th><td>360</td><td>0.483</td><td>0.873</td><td>0.074</td><td>0.120</td></tr><tr><th scope="row">Mall_4</th><td>659</td><td>0.438</td><td>0.788</td><td>0.090</td><td>0.155</td></tr><tr><th scope="row">Street_1</th><td>982</td><td>0.476</td><td>0.861</td><td>0.075</td><td>0.122</td></tr><tr><th scope="row">Street_2</th><td>1,841</td><td>0.460</td><td>0.830</td><td>0.079</td><td>0.128</td></tr></tbody></table></div>
+    <p class="small">These values compare two simple motion models against the released AI tracks. They do not measure tracking accuracy against independent ground truth.</p>
+    <p><a download href="assets/release/baseline.json">Baseline results (JSON) <svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a> &nbsp; <a download href="assets/release/quality-metrics.json">Quality metrics (JSON) <svg class="icon i-download" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg></a></p>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark.svg?v=2" width="32" height="32" alt="">Ausim_Social</a>
+  <div><a href="data.html#downloads">Downloads</a><a href="viewer.html">Frame viewer</a><a href="about.html#privacy">Privacy</a><a href="about.html#citation">Citation</a></div>
+</div></footer>
+</body>
+</html>
