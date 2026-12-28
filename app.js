@@ -53,7 +53,7 @@ all('pre').forEach(pre => {
 
 function reel() {
   const video=$('video'), play=$('#play'), name=$('#scene-name');
-  const buttons=all('.chapters button'), ids=['Street_2','Mall_1','Campus_3'];
+  const buttons=all('.chapters button'), ids=['Street_1','Mall_3','Campus_1'];
   function update() {
     const n=Math.min(2, Math.floor(video.currentTime / 6));
     selected(buttons,buttons[n]); name.textContent=ids[n]; name.href='data.html#'+ids[n];
