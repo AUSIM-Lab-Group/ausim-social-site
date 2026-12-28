@@ -183,11 +183,11 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue);cursor:poin
 footer{padding:26px 0;border-top:1px solid var(--line);margin-top:78px;background:#f9fafc}
 footer .wrap{justify-content:space-between;gap:24px;flex-wrap:wrap}
 .footer-labs{gap:24px;flex-wrap:wrap}
-.joint-lab{gap:10px;text-align:left}
-.joint-lab img{width:52px;height:auto;flex:none}
-.lab-name,.lab-name-en{display:block;line-height:1.28}
-.lab-name{color:#162c6f;font-size:14px;font-weight:700}
-.lab-name-en{max-width:192px;margin-top:3px;color:var(--body);font-size:10.5px}
+.joint-lab{gap:11px;text-align:left}
+.joint-lab img{height:auto;flex:none}
+.lab-name,.lab-name-en{display:block}
+.lab-name{color:#162c6f;font-size:9.5px;line-height:1.1;font-weight:700}
+.lab-name-en{margin-top:2px;color:var(--body);font-size:7.25px;line-height:1.12}
 .guangming-lab{width:202px;height:auto}
 .footer-links{gap:22px;flex-wrap:wrap}
 footer a{color:var(--body);font-size:14px}
